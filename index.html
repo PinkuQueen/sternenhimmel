@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Für den Rosenkavalier</title>
+<meta name="description" content="Ein kleines Dankeschön, eine ehrliche Erklärung und ein Versprechen: Nürnberg, Sternenhimmel.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar" aria-hidden="true"><div class="topbar__fill" id="topFill"></div></div>
+<div class="scroll-hint" id="scrollHint" aria-hidden="true">scrollen <span>↓</span></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- ============ 1 INTRO ============ -->
+<section class="scene scene--intro" id="intro">
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="intro__content">
+    <p class="eyebrow reveal">Eine Nachricht, die nicht in eine WhatsApp gepasst hätte</p>
+    <h1 class="intro__title">
+      <span class="line reveal d1">Lieber</span>
+      <span class="line reveal d2 accent">Rosenkavalier</span>
+    </h1>
+    <p class="intro__sub reveal d3">Das hier ist keine Entschuldigung. Auch keine Rechtfertigung.<br>Eher ein Brief in Seitenform, mit Bewegtbild.</p>
+    <div class="rose reveal d4" aria-hidden="true">
+      <svg viewBox="0 0 120 200" width="120" height="200">
+        <path d="M60,100 C58,140 62,170 60,198" stroke="#3f7d4e" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M60,150 C40,140 30,150 28,160 C42,164 54,160 60,150 Z" fill="#4f9a60"/>
+        <path d="M60,170 C80,160 92,168 94,178 C80,182 66,178 60,170 Z" fill="#4f9a60"/>
+        <g class="rose__head">
+          <circle cx="60" cy="70" r="40" fill="#b3203a"/>
+          <path d="M60,70 m-26,0 a26,26 0 1,1 52,0 a20,20 0 1,1 -40,0 a14,14 0 1,1 28,0 a8,8 0 1,1 -16,0" fill="none" stroke="#7d1226" stroke-width="5" stroke-linecap="round"/>
+          <path d="M30,60 C35,35 60,28 82,42" stroke="#d94a64" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+        </g>
+      </svg>
+    </div>
+    <button class="btn btn--primary reveal d5" id="startBtn" type="button">Lies weiter 🌹</button>
+    <p class="tiny reveal d5">(Dauert etwa 2 bis 3 Minuten. Ich hab's gestoppt.)</p>
+  </div>
+</section>
+
+<!-- ============ 2 GESCHENKE ============ -->
+<section class="scene scene--gifts" id="gifts">
+  <div class="pin">
+    <h2 class="scene__title">Erst mal: <span class="accent">Danke.</span><br><small>Wirklich. Von Herzen.</small></h2>
+    <div class="gift-stage" id="giftStage">
+      <div class="gift g1" data-at="0.08"><span>🌹</span><em>Die Rosen. Ich weiß, ich weiß: Du hast sie nicht gefragt, ob sie in die Vase passen.</em></div>
+      <div class="gift g2" data-at="0.28"><span>🍫</span><em>Die Schokolade. Sie war schneller weg, als ich „Danke“ sagen konnte.</em></div>
+      <div class="gift g3" data-at="0.48"><span>💌</span><em>Die Karten. Ich hebe sie alle auf. Sag's keinem.</em></div>
+      <div class="gift g4" data-at="0.68"><span>🎁</span><em>Die Überraschungen. Du hast einen Instinkt dafür. Ehrlich beeindruckend.</em></div>
+      <div class="gift g5" data-at="0.88"><span>✨</span><em>Und das Gefühl, gesehen zu werden. Das ist das größte Geschenk.</em></div>
+    </div>
+    <div class="gauge">
+      <span>Gerührtheitspegel</span>
+      <div class="gauge__bar"><div class="gauge__fill" id="touchFill"></div></div>
+      <span id="touchNum">0 %</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 SCHILD / MAUER ============ -->
+<section class="scene scene--shield" id="shield">
+  <div class="pin">
+    <h2 class="scene__title" id="shieldTitle">Und jetzt kommt das <span class="accent">Aber</span>.</h2>
+    <p class="shield__sub" id="shieldSub">(Ein freundliches Aber. Kein Aber mit Ausrufezeichen.)</p>
+    <div class="arena" id="arena">
+      <div class="me" id="me" aria-hidden="true">
+        <svg viewBox="0 0 120 220" width="120" height="220">
+          <circle cx="60" cy="36" r="26" fill="#f6d3b3"/>
+          <path d="M32,34 C30,6 90,4 88,34 C80,18 44,18 32,34 Z" fill="#5a3a2a"/>
+          <circle cx="50" cy="38" r="3" fill="#222"/><circle cx="70" cy="38" r="3" fill="#222"/>
+          <path d="M50,50 Q60,58 70,50" stroke="#a33" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M30,70 C30,64 90,64 90,70 L96,170 L24,170 Z" fill="#e8b4c0"/>
+          <rect x="44" y="170" width="12" height="46" rx="5" fill="#333"/><rect x="64" y="170" width="12" height="46" rx="5" fill="#333"/>
+        </svg>
+      </div>
+      <div class="sign" id="sign">
+        <div class="sign__board">
+          <b>FREIRAUM</b>
+          <small>bitte freundlich<br>anklopfen</small>
+          <svg class="cracks" id="cracks" viewBox="0 0 200 160" preserveAspectRatio="none" aria-hidden="true">
+            <path id="cr1" d="M100,0 L92,30 L108,52 L90,84" />
+            <path id="cr2" d="M100,160 L112,124 L96,100 L110,70" />
+            <path id="cr3" d="M0,80 L40,70 L58,90 L90,78" />
+            <path id="cr4" d="M200,80 L160,92 L140,72 L112,84" />
+          </svg>
+        </div>
+        <div class="sign__post"></div>
+      </div>
+      <div class="knight" id="knight" aria-hidden="true">
+        <svg viewBox="0 0 140 220" width="140" height="220">
+          <circle cx="70" cy="36" r="26" fill="#f6d3b3"/>
+          <path d="M44,30 C46,6 94,6 96,30 C86,16 54,16 44,30 Z" fill="#3b2a20"/>
+          <circle cx="60" cy="38" r="3" fill="#222"/><circle cx="80" cy="38" r="3" fill="#222"/>
+          <path d="M58,50 Q70,62 82,50" stroke="#a33" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M38,70 C38,64 102,64 102,70 L108,170 L32,170 Z" fill="#2c3e50"/>
+          <path d="M70,70 L62,90 L70,100 L78,90 Z" fill="#fff"/>
+          <rect x="52" y="170" width="14" height="46" rx="5" fill="#222"/><rect x="74" y="170" width="14" height="46" rx="5" fill="#222"/>
+          <g class="bouquet"><path d="M100,100 L128,60" stroke="#3f7d4e" stroke-width="5" stroke-linecap="round"/><circle cx="130" cy="54" r="12" fill="#b3203a"/><circle cx="118" cy="62" r="9" fill="#d94a64"/><circle cx="138" cy="66" r="9" fill="#b3203a"/></g>
+        </svg>
+      </div>
+      <div class="bubble bubble--me" id="bubMe">Ich brauche manchmal Raum.</div>
+      <div class="bubble bubble--him" id="bubHim">Klopf klopf! 🌹</div>
+    </div>
+    <p class="shield__note" id="shieldNote">Scroll weiter. Er klopft schon.</p>
+  </div>
+</section>
+
+<!-- ============ 4 LUFT ZUM ATMEN ============ -->
+<section class="scene scene--breath" id="breath">
+  <div class="pin">
+    <h2 class="scene__title light">Luft zum <span class="accent2">Atmen</span></h2>
+    <div class="breath__orb" id="orb"><span id="orbText">einatmen</span></div>
+    <div class="breath__texts">
+      <p class="bt" data-at="0.05">Ich bin ein Mensch, der gelernt hat, auf sich selbst aufzupassen. Auf die harte Tour. Unabhängigkeit ist für mich kein Trotz, sondern ein Muskel.</p>
+      <p class="bt" data-at="0.35">Und Muskeln brauchen Pausen. Raum für mich ist für mich nicht „weg von dir“, sondern „zurück zu mir“. Damit ich mit dir wirklich da sein kann.</p>
+      <p class="bt" data-at="0.65"><strong>Das liegt nicht an dir.</strong> Es war schon so, bevor du kamst. Du hast nichts falsch gemacht. Eher im Gegenteil.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 STILLE / SCHREIBEN ============ -->
+<section class="scene scene--quiet" id="quiet">
+  <div class="pin">
+    <h2 class="scene__title">Warum ich manchmal <span class="accent">so wenig schreibe</span></h2>
+    <div class="phone" id="phone">
+      <div class="phone__top"><i></i><b>Rosenkavalier 🌹</b></div>
+      <div class="phone__chat" id="chat"></div>
+      <div class="phone__input"><span id="typed"></span><i class="caret"></i></div>
+    </div>
+    <p class="quiet__note" id="quietNote">Spoiler: Es ist Ratlosigkeit, kein Desinteresse.</p>
+  </div>
+</section>
+
+<!-- ============ 6 QUIZ ============ -->
+<section class="scene scene--quiz" id="quiz">
+  <div class="quiz__wrap">
+    <h2 class="scene__title reveal">Kurzes <span class="accent">Eignungsgespräch</span></h2>
+
+    <div class="card reveal" id="q1">
+      <p class="card__q">Frage 1: Hast du verstanden, dass Raum nichts mit dir zu tun hat?</p>
+      <div class="card__btns" id="q1btns">
+        <button class="btn btn--primary" id="q1yes" type="button">Ja, verstanden 🤝</button>
+        <button class="btn btn--ghost" id="q1no" type="button">Nein</button>
+      </div>
+      <p class="card__hint" id="q1hint">Nimm dir Zeit. Aber nicht zu viel Raum. (Haha.)</p>
+    </div>
+
+    <div class="card reveal" id="q2">
+      <p class="card__q">Frage 2: Wie viele Rosen sind „genug“?</p>
+      <input type="range" min="0" max="100" value="12" id="q2range" aria-label="Anzahl Rosen">
+      <p class="card__result" id="q2out"></p>
+    </div>
+
+    <div class="card reveal" id="q3">
+      <p class="card__q">Frage 3: Was tust du, wenn ich mal zwei Tage kaum schreibe?</p>
+      <div class="options" id="q3opts">
+        <button class="opt" type="button" data-t="Genau das. Und ich melde mich, sobald ich Worte habe. Versprochen.">Ich denke: Sie lädt gerade ihren Akku.</button>
+        <button class="opt" type="button" data-t="Das ist auch lieb. Ein kleiner Gruß ohne Erwartung ist wunderbar.">Ich schick ein Herz, ohne Antwort zu erwarten.</button>
+        <button class="opt" type="button" data-t="Ein Rosenstrauß per Drohne wäre dann doch etwas viel. Aber ich lache.">Ich schicke eine Drohne mit Rosen.</button>
+        <button class="opt" type="button" data-t="Mutig. Ich würde zurückschreiben: Ich liebe deinen Humor.">Ich schreibe ein Gedicht in 14 Strophen.</button>
+      </div>
+      <p class="card__result" id="q3out"></p>
+    </div>
+
+    <div class="card reveal" id="q4">
+      <p class="card__q">Frage 4: Freust du dich auf Nürnberg?</p>
+      <div class="card__btns">
+        <button class="btn btn--primary" id="q4yes" type="button">Und wie!</button>
+        <button class="btn btn--ghost" id="q4no" type="button">Lieber nicht</button>
+      </div>
+      <p class="card__result" id="q4out"></p>
+    </div>
+
+    <div class="quiz__next reveal">
+      <p>Du hast bestanden. Mit Sternchen. Und Rosen.</p>
+      <button class="btn btn--primary" id="toRoad" type="button">Auf nach Nürnberg ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 FAHRT NACH NÜRNBERG ============ -->
+<section class="scene scene--road" id="road">
+  <div class="pin">
+    <div class="road__sky" id="roadSky"></div>
+    <div class="road__stars" id="roadStars" aria-hidden="true"></div>
+    <div class="road__moon" id="roadMoon" aria-hidden="true">🌙</div>
+    <svg class="road__hills" id="hillsFar" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0,200 L0,120 C150,40 300,140 450,90 C600,40 750,140 900,80 C1050,30 1150,100 1200,70 L1200,200 Z" fill="#2c3550"/></svg>
+    <svg class="road__hills near" id="hillsNear" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0,200 L0,140 C200,80 350,170 520,120 C700,70 850,170 1000,110 C1100,80 1160,130 1200,110 L1200,200 Z" fill="#1d2440"/></svg>
+    <div class="road__ground"><div class="road__lane" id="lane"></div></div>
+    <div class="car" id="car" aria-hidden="true">
+      <svg viewBox="0 0 220 110" width="220" height="110">
+        <path d="M10,70 L30,40 Q40,28 60,28 L140,28 Q165,28 178,48 L200,66 Q210,70 210,80 L210,88 L10,88 Z" fill="#b3203a"/>
+        <path d="M48,42 L62,34 L98,34 L98,56 L40,56 Z" fill="#bfe3f0"/>
+        <path d="M106,34 L140,34 Q152,34 160,48 L166,56 L106,56 Z" fill="#bfe3f0"/>
+        <circle cx="60" cy="90" r="17" fill="#222"/><circle cx="60" cy="90" r="7" fill="#999"/>
+        <circle cx="160" cy="90" r="17" fill="#222"/><circle cx="160" cy="90" r="7" fill="#999"/>
+        <circle cx="206" cy="74" r="6" fill="#ffe28a"/>
+        <path d="M206,74 L330,40 L330,110 Z" fill="#ffe28a" opacity=".18"/>
+        <text x="78" y="52" font-size="16">💑</text>
+      </svg>
+    </div>
+    <div class="road__ui">
+      <h2 class="scene__title light">Nürnberg, wir kommen</h2>
+      <div class="road__km"><span id="km">0</span> km bis zum Sternenhimmel</div>
+      <p class="road__quip" id="quip">Playlist läuft. Snacks sind eingepackt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 FINALE: STERNENHIMMEL ============ -->
+<section class="scene scene--finale" id="finale">
+  <div class="finale__sky" id="finaleSky"></div>
+  <canvas id="starCv" aria-hidden="true"></canvas>
+  <div class="finale__skyline" aria-hidden="true">
+    <svg viewBox="0 0 1200 220" preserveAspectRatio="none">
+      <path d="M0,220 L0,150 L40,150 L40,120 L60,120 L60,100 L80,80 L100,100 L100,130 L150,130 L150,110 L180,110 L180,70 L195,50 L210,70 L210,140 L270,140 L270,125 L320,125 L320,160 L380,160 L380,90 L400,60 L420,90 L420,150 L480,150 L480,130 L540,130 L540,110 L560,95 L580,110 L580,150 L650,150 L650,120 L700,120 L700,80 L720,40 L740,80 L740,140 L800,140 L800,155 L870,155 L870,115 L900,95 L930,115 L930,150 L1000,150 L1000,130 L1060,130 L1060,160 L1120,160 L1120,140 L1200,140 L1200,220 Z" fill="#0a0d1c"/>
+    </svg>
+  </div>
+  <div class="finale__content">
+    <p class="eyebrow light reveal">Nürnberg · irgendwo mit freiem Blick nach oben</p>
+    <h2 class="finale__title reveal">Zwei Menschen.<br><span class="accent2">Ein Sternenhimmel.</span></h2>
+    <p class="finale__lead reveal" id="finaleLead">Klick oder tipp in den Himmel, um dir etwas zu wünschen. Mit etwas Glück fällt eine Sternschnuppe.</p>
+    <div class="finale__pair reveal" aria-hidden="true">
+      <svg viewBox="0 0 300 160" width="300" height="160">
+        <path d="M0,160 C60,120 240,120 300,160 Z" fill="#0a0d1c"/>
+        <g>
+          <circle cx="125" cy="86" r="14" fill="#f6d3b3"/><path d="M111,84 C112,70 138,70 139,84 C132,78 118,78 111,84 Z" fill="#5a3a2a"/>
+          <path d="M112,100 L138,100 L142,148 L108,148 Z" fill="#e8b4c0"/>
+        </g>
+        <g>
+          <circle cx="170" cy="82" r="15" fill="#f6d3b3"/><path d="M155,80 C156,64 184,64 185,80 C178,72 162,72 155,80 Z" fill="#3b2a20"/>
+          <path d="M155,98 L185,98 L190,148 L152,148 Z" fill="#2c3e50"/>
+        </g>
+        <path d="M138,112 L156,112" stroke="#f6d3b3" stroke-width="6" stroke-linecap="round"/>
+        <text x="148" y="70" font-size="16" text-anchor="middle">💛</text>
+      </svg>
+    </div>
+    <div class="finale__wishes" id="wishes"></div>
+    <div class="finale__text reveal">
+      <p>Danke, dass du klopfst, ohne die Tür einzutreten.<br>Danke, dass du wartest, ohne zu drängen.<br>Und danke, dass du mir zeigst: Nähe und Freiheit passen in denselben Himmel.</p>
+      <p class="finale__sign">Ich freu mich auf dich. Ehrlich. Sehr.</p>
+    </div>
+    <div class="finale__btns reveal">
+      <button class="btn btn--primary" id="wishBtn" type="button">Sternschnuppe rufen ✨</button>
+      <button class="btn btn--ghost light" id="againBtn" type="button">Nochmal von vorn ↺</button>
+    </div>
+    <p class="tiny light reveal">Kein Rosenkavalier wurde bei der Erstellung dieser Seite verletzt. Ein Herz allerdings schon, im positiven Sinn.</p>
+  </div>
+</section>
+
+<script src="js/main.js"></script>
+</body>
+</html>
